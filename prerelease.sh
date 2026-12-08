@@ -840,6 +840,15 @@ for branch in ${branches[@]};
         # positives until the index stat info is refreshed.
         git update-index -q --refresh
         if git_unstaged_changes ; then
+            # Rebuild CSS/JS assets affected by design system changes.
+            # Capture output in a temp file so normal runs stay clean while preserving full error logs on failure.
+            tmpfile=$(mktemp) || \
+                { output "    ${R}Failed to create temp file.${N}"; exit 1; }
+            output "    - Running grunt"
+            ./node_modules/.bin/grunt css > "${tmpfile}" 2>&1 || \
+                { output "      ${R}Error running grunt. Details:${N} $(<"${tmpfile}")"; rm -f "${tmpfile}"; exit 1; }
+            rm -f "${tmpfile}"
+
             # Add any modified files.
             git add -A
             if git_staged_changes ; then
