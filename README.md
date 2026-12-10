@@ -148,6 +148,16 @@ Spread changes in integration to moodle.git and mirrors using ./release.sh (you 
 
 Follow the [After the release](#after-the-release) steps where needed.
 
+**8. Post-release**
+
+Once the release has been published, run the post-release script:
+
+    ./postrelease.sh
+
+This updates the Moodle Design System package (`@moodlehq/design-system`) on the development branches, rebuilds the affected assets and commits the result locally. It is done after the release, and not by *prerelease.sh*, so the package is never changed in the middle of a release.
+
+Like the pre-release script, it doesn't push anything. Review the changes carefully and, if they are fine, use the `git push` command printed by **postrelease.sh** to push them to the integration repository (you may need to open the gates first, see the steps above).
+
 ### Minor release
 
 **Note:** Minor releases are usually produced on the weekend, a **normal weekly** is produced for stable supported branches on the weekdays before it.

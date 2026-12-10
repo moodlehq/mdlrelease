@@ -46,6 +46,37 @@ git_last_commit_hash() {
     return 0
 }
 
+git_staged_changes() {
+    if ! git diff-index --quiet --cached --ignore-submodules  HEAD -- ; then
+        return 0
+    fi
+    return 1
+}
+
+git_unstaged_changes() {
+    if ! git diff-files --quiet --ignore-submodules ; then
+        return 0
+    fi
+    return 1
+}
+
+all_clean() {
+    er=false
+    if git_unstaged_changes ; then
+        echo "${R}There are unstaged changes in the gitmirror repository.${N}"
+        er=true
+    fi
+
+    if git_staged_changes ; then
+        echo "${R}There are uncommit changes in the gitmirror repository.${N}"
+        er=true
+    fi
+
+    if $er ; then
+        exit 1
+    fi
+}
+
 # To output anything from the scripts (content and, optionally, no line break).
 output() {
     if $_verbose; then
