@@ -97,7 +97,7 @@ for branch in "${DEVBRANCHES[@]}"; do
     # positives until the index stat info is refreshed.
     git update-index -q --refresh
     if git_unstaged_changes ; then
-        # Rebuild CSS/JS assets affected by design system changes.
+        # Rebuild CSS assets affected by design system changes.
         run_step "grunt css" ./node_modules/.bin/grunt css
 
         git add -A
